@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 166" width="720" height="166" role="img" aria-labelledby="title desc">
+<title id="title">Fernando Santos</title>
+<desc id="desc">Product Designer, UI/UX Designer e Web Designer. Design, tecnologia e experiências digitais.</desc>
+<defs>
+  <linearGradient id="bg"><stop stop-color="#0D1117"/><stop offset=".5" stop-color="#161B22"/><stop offset="1" stop-color="#15142B"/></linearGradient>
+  <linearGradient id="line"><stop stop-color="#6366F1"/><stop offset=".5" stop-color="#C4B5FD"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0h16" fill="none" stroke="#A78BFA" opacity=".12"/></pattern>
+  <clipPath id="frame"><rect width="720" height="166" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="720" height="166" fill="url(#bg)"/>
+  <path d="M0 0H185L82 166H0Zm720 0H535l103 166h82Z" fill="url(#grid)"/>
+  <g fill="none" stroke="url(#line)" stroke-opacity=".45">
+    <path d="M13 116 95 34h36M7 139 116 30M707 50l-82 82h-36m124-105L604 136"/>
+    <circle cx="131" cy="34" r="3"/><circle cx="589" cy="132" r="3"/>
+  </g>
+  <rect x="328" y="24" width="64" height="2" rx="1" fill="url(#line)"/>
+  <g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">
+    <text x="360" y="79" font-size="49" font-weight="700" letter-spacing="-1.7" fill="#F0F6FC">Fernando <tspan fill="#C4B5FD">Santos</tspan></text>
+    <text x="360" y="111" font-size="23" font-weight="600" fill="#C4B5FD">Product Designer · UI/UX Designer · Web Designer</text>
+    <text x="360" y="139" font-size="22" fill="#C1CAD5">Design, tecnologia e experiências digitais.</text>
+  </g>
+</g>
+<rect x=".5" y=".5" width="719" height="165" rx="15.5" fill="none" stroke="url(#line)" opacity=".42"/>
+</svg>
