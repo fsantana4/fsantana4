@@ -15,7 +15,7 @@ Crio interfaces, websites e sistemas web com foco na experiência do usuário.</
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" width="34" height="34" alt="HTML5" title="HTML5">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" width="34" height="34" alt="CSS3" title="CSS3">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" width="34" height="34" alt="JavaScript" title="JavaScript">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/wordpress/wordpress-original.svg" width="34" height="34" alt="WordPress" title="WordPress">
+  <img src="https://cdn.simpleicons.org/wordpress/A78BFA" width="34" height="34" alt="WordPress" title="WordPress">
   <img src="https://cdn.simpleicons.org/elementor/A78BFA" width="34" height="34" alt="Elementor" title="Elementor">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/figma/figma-original.svg" width="34" height="34" alt="Figma" title="Figma">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/git/git-original.svg" width="34" height="34" alt="Git" title="Git">
