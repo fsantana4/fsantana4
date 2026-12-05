@@ -34,7 +34,7 @@ jobs:
           card: stats
           core_version: 2.2.0
           fail_on_error: true
-          options: 'username=fsantana4&locale=pt-br&custom_title=Estat%C3%ADsticas%20do%20GitHub&show_icons=true&hide_rank=true&card_width=440&line_height=20&border_radius=10&bg_color=161B22&border_color=3F365D&title_color=C4B5FD&text_color=F0F6FC&icon_color=A78BFA&disable_animations=true'
+          options: 'username=fsantana4&locale=pt-br&custom_title=Estat%C3%ADsticas%20do%20GitHub&show_icons=true&hide_rank=true&card_width=440&line_height=23&border_radius=10&bg_color=161B22&border_color=3F365D&title_color=C4B5FD&text_color=F0F6FC&icon_color=A78BFA&disable_animations=true'
           path: output/stats.svg
           token: ${{ github.token }}
 
