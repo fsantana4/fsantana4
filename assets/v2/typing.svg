@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="33" viewBox="0 0 510 33" role="img" aria-labelledby="label">
+  <title id="label">Transformando ideias em experiências digitais. Conectando design, tecnologia e negócios. Criando websites, interfaces e sistemas web.</title>
+  <style>
+    text { fill:#C4B5FD }
+    @media (prefers-reduced-motion:reduce) { .typing { display:none } .still { display:block } }
+  </style>
+  <defs>
+    <clipPath id="line" clipPathUnits="objectBoundingBox">
+      <rect width="0" height="1">
+        <animate attributeName="width" dur="6s" repeatCount="indefinite"
+          values="0;1;1;0;0" keyTimes="0;.57;.87;.98;1" calcMode="linear"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <rect x="7.5" y="1.5" width="495" height="31" rx="10" fill="#161B22" stroke="#433A62"/>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle">
+    <text class="still" x="255" y="24" display="none">Transformando ideias em experiências digitais.</text>
+    <text class="typing" x="255" y="24" clip-path="url(#line)" display="inline">
+      Transformando ideias em experiências digitais.<animate attributeName="display" dur="18s" repeatCount="indefinite"
+        values="inline;none;none;inline" keyTimes="0;.333333;.666667;1" calcMode="discrete"/>
+    </text>
+    <text class="typing" x="255" y="24" clip-path="url(#line)" display="none">
+      Conectando design, tecnologia e negócios.<animate attributeName="display" dur="18s" repeatCount="indefinite"
+        values="none;inline;none;none" keyTimes="0;.333333;.666667;1" calcMode="discrete"/>
+    </text>
+    <text class="typing" x="255" y="24" clip-path="url(#line)" display="none">
+      Criando websites, interfaces e sistemas web.<animate attributeName="display" dur="18s" repeatCount="indefinite"
+        values="none;none;inline;none" keyTimes="0;.333333;.666667;1" calcMode="discrete"/>
+    </text>
+  </g>
+</svg>
