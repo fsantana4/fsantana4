@@ -1,0 +1,108 @@
+name: Atualizar cards e contribuições
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: profile-assets-output
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.repository == 'fsantana4/fsantana4' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - name: Gerar animação de contribuições
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: fsantana4
+          github_token: ${{ github.token }}
+          outputs: |
+            output/snake-dark.svg?palette=github-dark&color_snake=#C4B5FD&color_dots=#161B22,#312E81,#4F46E5,#7C3AED,#A78BFA
+            output/snake-light.svg?palette=github-light&color_snake=#7C3AED&color_dots=#EDE9FE,#C4B5FD,#A78BFA,#7C3AED,#4338CA
+
+      - name: Gerar GitHub Readme Stats
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          core_version: 2.2.0
+          fail_on_error: true
+          options: 'username=fsantana4&locale=pt-br&custom_title=Estat%C3%ADsticas%20do%20GitHub&show_icons=true&hide_rank=true&card_width=440&line_height=20&border_radius=10&bg_color=161B22&border_color=3F365D&title_color=C4B5FD&text_color=F0F6FC&icon_color=A78BFA&disable_animations=true'
+          path: output/stats.svg
+          token: ${{ github.token }}
+
+      - name: Gerar GitHub Streak Stats
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1.8.2
+        with:
+          options: 'user=fsantana4&locale=pt_BR&card_width=440&card_height=180&border_radius=10&background=161B22&border=3F365D&stroke=3F365D&ring=A78BFA&fire=C4B5FD&currStreakNum=F0F6FC&currStreakLabel=C4B5FD&sideNums=F0F6FC&sideLabels=C4B5FD&dates=8B949E&disable_animations=true'
+          path: output/streak.svg
+          token: ${{ github.token }}
+
+      - name: Validar SVGs e alinhar as dimensões dos cards
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import xml.etree.ElementTree as ET
+
+          directory = Path('output')
+          for name in ('stats.svg', 'streak.svg', 'snake-light.svg', 'snake-dark.svg'):
+              path = directory / name
+              source = path.read_text(encoding='utf-8')
+              root = ET.fromstring(source)
+              assert root.tag == '{http://www.w3.org/2000/svg}svg', name
+              assert not re.search(r'something went wrong|rate limit|user not found|resource not accessible', source, re.I), name
+              if name.startswith('snake-'):
+                  assert '@keyframes' in source and len(list(root.iter())) > 100, name
+                  continue
+              opening = re.search(r'<svg\b[^>]*>', source)
+              assert opening, name
+              tag = opening.group()
+              width = re.search(r'\bwidth=["\'](\d+)(?:px)?["\']', tag)
+              height = re.search(r'\bheight=["\'](\d+)(?:px)?["\']', tag)
+              assert width and height, name
+              if 'viewBox=' not in tag:
+                  tag = tag[:-1] + f' viewBox="0 0 {width[1]} {height[1]}">'
+              tag = re.sub(r'\bwidth=["\'][^"\']+["\']', 'width="440"', tag, count=1)
+              tag = re.sub(r'\bheight=["\'][^"\']+["\']', 'height="180"', tag, count=1)
+              path.write_text(source[:opening.start()] + tag + source[opening.end():], encoding='utf-8')
+          PY
+
+      - name: Entregar SVGs validados
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-svg
+          path: output/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Receber SVGs validados
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profile-svg
+          path: output
+
+      - name: Atualizar apenas a branch output
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ github.token }}
+          publish_branch: output
+          publish_dir: output
+          keep_files: true
+          enable_jekyll: true
+          commit_message: Atualiza SVGs do perfil
