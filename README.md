@@ -31,7 +31,7 @@ Crio interfaces, websites e sistemas web com foco na experiência do usuário.</
   <img src="https://img.shields.io/badge/Design%20Responsivo-161B22?style=flat" alt="Design Responsivo">
 </p>
 <p>
-  <img src="https://raw.githubusercontent.com/fsantana4/fsantana4/output/stats.svg" width="350" alt="Estatísticas públicas do GitHub de Fernando Santos">
+  <img src="https://raw.githubusercontent.com/fsantana4/fsantana4/output/stats.svg?v=2" width="350" alt="Estatísticas públicas do GitHub de Fernando Santos">
   <img src="https://raw.githubusercontent.com/fsantana4/fsantana4/output/streak.svg" width="350" alt="Sequência de contribuições públicas de Fernando Santos">
 </p>
 <picture>
